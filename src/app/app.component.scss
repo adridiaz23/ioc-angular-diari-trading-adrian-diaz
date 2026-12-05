@@ -1,53 +1,6 @@
-.skip-link {
-  position: absolute;
-  left: 0.5rem;
-  top: -3rem;
-  padding: 0.5rem 1rem;
-  background: #1b4fbf;
-  color: #fff;
-  border-radius: 4px;
-  z-index: 10;
-
-  &:focus {
-    top: 0.5rem;
-  }
-}
-
-main {
-  padding: 0 0.5rem;
-}
-
-.counter {
-  font-weight: 600;
-}
-
-.layout {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 1rem;
-  align-items: start;
-}
-
-.empty {
-  padding: 1rem;
-  border: 1px dashed #999;
-  border-radius: 8px;
-  color: #555;
-}
-
-@media (max-width: 800px) {
-  .layout {
-    grid-template-columns: 1fr;
-  }
-}
-
-.error-banner {
-  border: 2px solid #8a1f11;
-  background: #fff2ef;
-  padding: 1rem;
-  margin: 1rem 0;
-}
-
-.loading {
-  font-style: italic;
-}
+nav { display: flex; gap: 1rem; padding: .75rem 1rem; background: #1f2937; }
+nav a { color: #e5e7eb; text-decoration: none; padding: .25rem .5rem; border-radius: 4px; }
+nav a.actiu { background: #2563eb; color: #fff; font-weight: 700; }
+nav a:focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; }
+main { padding: 1rem; }
+@media (max-width: 600px) { nav { flex-direction: column; } }
