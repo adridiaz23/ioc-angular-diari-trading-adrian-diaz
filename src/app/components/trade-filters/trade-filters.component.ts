@@ -1,4 +1,4 @@
-import { Component, inject, output } from '@angular/core';
+import { Component, OnInit, inject, input, output } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { debounceTime, filter, startWith, switchMap, take } from 'rxjs';
@@ -14,11 +14,12 @@ import { MIN_SEARCH_LENGTH, termHasResultsValidator } from '../../validators/ter
   templateUrl: './trade-filters.component.html',
   styleUrl: './trade-filters.component.scss',
 })
-export class TradeFiltersComponent {
+export class TradeFiltersComponent implements OnInit{
   private readonly tradeService = inject(TradeService);
   protected readonly history = inject(SearchHistoryService);
   protected readonly minLength = MIN_SEARCH_LENGTH;
-
+  // valors inicials llegits de la URL (queryParams) per la pàgina pare
+  readonly initial = input<TradeFilters | null>(null);
   readonly filtersChange = output<TradeFilters>();
 
   protected readonly form = new FormGroup({
@@ -51,7 +52,12 @@ export class TradeFiltersComponent {
         this.filtersChange.emit({ text, category });
       });
   }
-
+  ngOnInit(): void {
+    const initial = this.initial();
+    if (initial) {
+      this.form.patchValue(initial, { emitEvent: false });
+    }
+  }
   protected get text() {
     return this.form.controls.text;
   }

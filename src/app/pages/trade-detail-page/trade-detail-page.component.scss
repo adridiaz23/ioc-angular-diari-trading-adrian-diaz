@@ -1,0 +1,40 @@
+.error {
+  padding: 1rem;
+  border: 2px solid #8a1f11;
+  background: #fff2ef;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  border-bottom: 2px solid #d7dee4;
+
+  a {
+    padding: 0.5rem 1rem;
+    color: #1f2937;
+    text-decoration: none;
+    border-radius: 4px 4px 0 0;
+
+    &.active {
+      background: #2563eb;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    &:focus-visible {
+      outline: 3px solid #fbbf24;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.tab-content {
+  padding: 0.5rem 0;
+}
+
+@media (max-width: 600px) {
+  .tabs {
+    flex-direction: column;
+  }
+}

@@ -42,7 +42,7 @@ export class BreadcrumbsComponent {
     const segment = child.snapshot.url.map(s => s.path).join('/');
     if (segment) url += '/' + segment;
     const label = child.snapshot.data['breadcrumb'];
-    if (label) acc.push({ label, url });
+    if (label && segment) acc.push({ label, url });
     return this.build(child, url, acc);
   }
 }

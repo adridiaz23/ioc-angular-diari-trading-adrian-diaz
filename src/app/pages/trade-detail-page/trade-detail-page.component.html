@@ -1,1 +1,61 @@
-<p>trade-detail-page works!</p>
+<p><a routerLink="/trades">← Tornar al llistat</a></p>
+
+@switch (state().status) {
+  @case ('loading') {
+    <p role="status">Carregant operació…</p>
+  }
+  @case ('error') {
+    <p class="error" role="alert">
+      No s'ha trobat l'operació o la API no està arrencada.
+    </p>
+  }
+  @default {
+    @if (state().trade; as trade) {
+      <h1>
+        {{ trade.title }}
+        <app-trade-badge [category]="trade.category" />
+      </h1>
+
+      <nav class="tabs" aria-label="Seccions del detall">
+        @for (tab of tabs; track tab.id) {
+          <a
+            [routerLink]="[]"
+            [queryParams]="{ tab: tab.id }"
+            [class.active]="activeTab() === tab.id"
+            [attr.aria-current]="activeTab() === tab.id ? 'page' : null">
+            {{ tab.label }}
+          </a>
+        }
+      </nav>
+
+      <section class="tab-content" aria-live="polite">
+        @switch (activeTab()) {
+          @case ('resum') {
+            <h2>Resum</h2>
+            <p>{{ trade.description }}</p>
+          }
+          @case ('resultat') {
+            <h2>Resultat</h2>
+            <dl>
+              <dt>Resultat</dt>
+              <dd>{{ trade.resultPct }}%</dd>
+              <dt>RR màxim assolit</dt>
+              <dd>{{ trade.maxRR }}</dd>
+              <dt>Destacada</dt>
+              <dd>{{ trade.featured ? 'Sí' : 'No' }}</dd>
+            </dl>
+          }
+          @case ('sessio') {
+            <h2>Sessió i data</h2>
+            <dl>
+              <dt>Data</dt>
+              <dd>{{ trade.date | date: 'dd/MM/yyyy' }}</dd>
+              <dt>Sessió</dt>
+              <dd>{{ trade.session }}</dd>
+            </dl>
+          }
+        }
+      </section>
+    }
+  }
+}

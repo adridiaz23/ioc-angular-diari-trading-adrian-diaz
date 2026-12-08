@@ -79,6 +79,9 @@ export class TradeService {
     );
   }
 
+  getById(id: number): Observable<Trade> {
+    return this.http.get<TradeApi>(`${this.url}/${id}`).pipe(map((api) => adaptTrade(api)));
+  }
   private fetchTrades(query: TradeQuery): Observable<Trade[]> {
     return this.http.get<TradeApi[]>(this.url).pipe(
       map((list) => adaptTrades(list)),
