@@ -1,1 +1,5 @@
-<p>admin-nova works!</p>
+<h1>Nova operació</h1>
+<p role="status">
+  Zona protegida. Sessió iniciada com <strong>{{ auth.user() }}</strong>.
+</p>
+<button type="button" (click)="logout()">Tancar sessió</button>

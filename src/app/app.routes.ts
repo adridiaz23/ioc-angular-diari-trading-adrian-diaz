@@ -1,3 +1,4 @@
+import { authGuard } from './guards/auth.guard';
 import { Routes } from '@angular/router';
 import { TradesPageComponent } from './pages/trades-page/trades-page.component';
 import { TradeDetailPage } from './pages/trade-detail-page/trade-detail-page.component';
@@ -16,8 +17,9 @@ export const routes: Routes = [
   },
   { path: 'login', component: Login, data: { breadcrumb: 'Login' } },
   {
-    path: 'admin/nova',                        // ruta protegida (guard a l'Ex. 3)
+    path: 'admin/nova',                        // ruta protegida
     component: AdminNova,
+    canActivate: [authGuard],
     data: { breadcrumb: 'Nova operació' },
   },
   {
