@@ -16,7 +16,7 @@ export class TradeListComponent {
   @Output() tradeSelected = new EventEmitter<Trade>();
 
   // alçada fixa (px) de cada targeta: necessària per al virtual scroll
-  protected readonly itemSize = 190;
+  protected readonly itemSize = 220;
 
   protected trackById(_index: number, trade: Trade): number {
     return trade.id;
