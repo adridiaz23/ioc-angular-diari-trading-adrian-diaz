@@ -1,0 +1,21 @@
+<table>
+  <caption>Resultat per sessió de mercat</caption>
+  <thead>
+    <tr>
+      <th scope="col">Sessió</th>
+      <th scope="col">Operacions</th>
+      <th scope="col">Resultat total (%)</th>
+      <th scope="col">Resultat mitjà (%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (row of rows(); track row.session) {
+      <tr>
+        <th scope="row">{{ row.session }}</th>
+        <td>{{ row.count }}</td>
+        <td>{{ row.total }}</td>
+        <td>{{ row.average.toFixed(2) }}</td>
+      </tr>
+    }
+  </tbody>
+</table>

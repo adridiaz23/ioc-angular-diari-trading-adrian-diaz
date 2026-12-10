@@ -1,0 +1,28 @@
+.kpis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+
+  div {
+    padding: 0.75rem 1.25rem;
+    border: 1px solid #d7dee4;
+    border-radius: 8px;
+  }
+
+  dt {
+    color: #53606a;
+    font-size: 0.85rem;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+}
+
+.placeholder {
+  color: #53606a;
+  font-style: italic;
+}

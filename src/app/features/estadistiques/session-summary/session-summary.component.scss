@@ -1,0 +1,21 @@
+table {
+  border-collapse: collapse;
+  min-width: 24rem;
+}
+
+caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 0.5rem;
+}
+
+th,
+td {
+  border: 1px solid #ccc;
+  padding: 0.4rem 0.75rem;
+  text-align: left;
+}
+
+thead th {
+  background: #e7eaed;
+}
